@@ -1,0 +1,322 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    overflow: hidden;
+    color: white;
+    background: #090817;
+}
+
+.desktop {
+    width: 100%;
+    height: 100vh;
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 75% 25%, #542d83 0%, transparent 35%),
+        radial-gradient(circle at 20% 80%, #202b70 0%, transparent 40%),
+        linear-gradient(135deg, #090817, #17102e 55%, #090817);
+}
+
+/* TOP BAR */
+
+.top-bar {
+    height: 48px;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 25px;
+    background: rgba(10, 8, 25, 0.65);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    backdrop-filter: blur(15px);
+}
+
+.brand {
+    font-size: 15px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    color: #d6a6ff;
+}
+
+.top-status {
+    display: flex;
+    gap: 25px;
+    font-size: 11px;
+    color: #c7b5e8;
+}
+
+/* DESKTOP ICONS */
+
+.desktop-icons {
+    position: absolute;
+    top: 75px;
+    left: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.desktop-icon {
+    width: 85px;
+    padding: 10px 5px;
+    text-align: center;
+    cursor: pointer;
+    border-radius: 10px;
+    transition: 0.2s;
+}
+
+.desktop-icon:hover {
+    background: rgba(255,255,255,0.12);
+}
+
+.desktop-icon span {
+    font-size: 32px;
+}
+
+.desktop-icon p {
+    font-size: 11px;
+    margin-top: 7px;
+}
+
+/* WELCOME */
+
+.welcome {
+    position: absolute;
+    top: 42%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    width: 90%;
+}
+
+.small-text {
+    font-size: 11px;
+    letter-spacing: 5px;
+    color: #c5a3f7;
+    margin-bottom: 18px;
+}
+
+.welcome h1 {
+    font-size: clamp(45px, 9vw, 95px);
+    letter-spacing: 8px;
+    font-weight: 800;
+    background: linear-gradient(90deg, #ffffff, #c28bff, #7c9dff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 25px #8555ff66);
+}
+
+.welcome p:last-child {
+    color: #c4b9db;
+    margin-top: 15px;
+    font-size: 14px;
+    letter-spacing: 2px;
+}
+
+/* TASKBAR */
+
+.taskbar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 22px;
+    background: rgba(12, 9, 28, 0.85);
+    backdrop-filter: blur(20px);
+    border-top: 1px solid rgba(255,255,255,0.12);
+}
+
+.start-button {
+    background: linear-gradient(135deg, #914cff, #5732b8);
+    border: none;
+    color: white;
+    padding: 12px 22px;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.start-button:hover {
+    box-shadow: 0 0 20px #914cff88;
+}
+
+.taskbar-apps {
+    display: flex;
+    gap: 22px;
+    font-size: 25px;
+}
+
+.taskbar-apps span {
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.taskbar-apps span:hover {
+    transform: translateY(-5px);
+}
+
+.taskbar-clock {
+    font-size: 13px;
+    color: #e0d2ff;
+}
+
+/* START MENU */
+
+.start-menu {
+    position: absolute;
+    display: none;
+    bottom: 80px;
+    left: 20px;
+    width: 280px;
+    padding: 22px;
+    border-radius: 16px;
+    background: rgba(25, 18, 48, 0.96);
+    backdrop-filter: blur(25px);
+    border: 1px solid rgba(255,255,255,0.15);
+    box-shadow: 0 15px 50px #0008;
+    z-index: 20;
+}
+
+.start-menu h2 {
+    color: #d6a6ff;
+    letter-spacing: 3px;
+}
+
+.menu-subtitle {
+    font-size: 12px;
+    color: #aaa;
+    margin: 8px 0 20px;
+}
+
+.menu-app {
+    padding: 13px;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: 0.2s;
+    font-size: 14px;
+}
+
+.menu-app:hover {
+    background: rgba(150,100,255,0.2);
+}
+
+.menu-footer {
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid #ffffff22;
+    font-size: 10px;
+    color: #a99ac5;
+}
+
+/* APPLICATION WINDOWS */
+
+#windowArea {
+    position: absolute;
+    inset: 48px 0 65px;
+    pointer-events: none;
+}
+
+.app-window {
+    pointer-events: auto;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: min(520px, 90vw);
+    min-height: 250px;
+    border-radius: 15px;
+    overflow: hidden;
+    background: rgba(24, 18, 43, 0.97);
+    border: 1px solid #a87aff66;
+    box-shadow: 0 20px 60px #0009;
+    z-index: 10;
+}
+
+.window-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    background: #30204d;
+    cursor: move;
+}
+
+.window-header button {
+    background: #e64c70;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 5px 10px;
+    cursor: pointer;
+}
+
+.window-content {
+    padding: 22px;
+    color: #eee;
+    min-height: 180px;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    .top-bar {
+        padding: 0 12px;
+    }
+
+    .top-status {
+        gap: 10px;
+        font-size: 9px;
+    }
+
+    .desktop-icons {
+        left: 10px;
+    }
+
+    .taskbar {
+        padding: 0 10px;
+    }
+
+    .taskbar-apps {
+        gap: 12px;
+    }
+
+    .start-button {
+        padding: 10px;
+        font-size: 11px;
+    }
+
+    .welcome h1 {
+        letter-spacing: 3px;
+    }
+}
+
+.calculator-buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+}
+
+.calculator-buttons button,
+.window-content button {
+    padding: 12px;
+    border: none;
+    border-radius: 7px;
+    background: #7845c5;
+    color: white;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.calculator-buttons button:hover,
+.window-content button:hover {
+    background: #a16af0;
+}

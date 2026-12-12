@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SERAH OS</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Desktop -->
+    <main class="desktop" id="desktop">
+
+        <!-- Desktop Header -->
+        <header class="top-bar">
+            <div class="brand">✦ SERAH OS</div>
+            <div class="top-status">
+                <span>● SYSTEM ONLINE</span>
+                <span id="topClock">00:00</span>
+            </div>
+        </header>
+
+        <!-- Desktop Icons -->
+        <section class="desktop-icons">
+
+            <div class="desktop-icon" onclick="openApp('files')">
+                <span>📁</span>
+                <p>File Manager</p>
+            </div>
+
+            <div class="desktop-icon" onclick="openApp('calculator')">
+                <span>🧮</span>
+                <p>Calculator</p>
+            </div>
+
+            <div class="desktop-icon" onclick="openApp('notes')">
+                <span>📝</span>
+                <p>Notes</p>
+            </div>
+
+            <div class="desktop-icon" onclick="openApp('settings')">
+                <span>⚙️</span>
+                <p>Settings</p>
+            </div>
+
+        </section>
+
+        <!-- Welcome Message -->
+        <section class="welcome">
+            <p class="small-text">WELCOME TO YOUR DIGITAL WORLD</p>
+            <h1>SERAH OS</h1>
+            <p>Your computer. Your world. Your rules.</p>
+        </section>
+
+        <!-- Taskbar -->
+        <footer class="taskbar">
+
+            <button class="start-button" onclick="toggleStart()">
+                ✦ START
+            </button>
+
+            <div class="taskbar-apps">
+                <span onclick="openApp('files')">📁</span>
+                <span onclick="openApp('calculator')">🧮</span>
+                <span onclick="openApp('notes')">📝</span>
+            </div>
+
+            <div class="taskbar-clock" id="clock">
+                00:00:00
+            </div>
+
+        </footer>
+
+        <!-- Start Menu -->
+        <div class="start-menu" id="startMenu">
+
+            <h2>SERAH OS</h2>
+            <p class="menu-subtitle">Your applications</p>
+
+            <div class="menu-app" onclick="openApp('files')">
+                📁 File Manager
+            </div>
+
+            <div class="menu-app" onclick="openApp('calculator')">
+                🧮 Calculator
+            </div>
+
+            <div class="menu-app" onclick="openApp('notes')">
+                📝 Notes
+            </div>
+
+            <div class="menu-app" onclick="openApp('settings')">
+                ⚙️ Settings
+            </div>
+
+            <div class="menu-footer">
+                SERAH OS VERSION 1.0
+            </div>
+
+        </div>
+
+        <!-- Application Windows -->
+        <div id="windowArea"></div>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
